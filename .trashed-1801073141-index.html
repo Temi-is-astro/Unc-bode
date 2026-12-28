@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#11100f" />
+  <meta name="description" content="A special birthday celebration for Uncle Bode." />
+  <title>Happy Birthday, Uncle Bode!</title>
+
+  <!-- Tailwind CSS CDN: convenient for a standalone HTML project -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#11100f",
+            champagne: "#d8b77e",
+            cream: "#f4efe7"
+          },
+          fontFamily: {
+            sans: ["DM Sans", "Arial", "sans-serif"],
+            display: ["Cormorant Garamond", "Georgia", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #11100f;
+      --champagne: #d8b77e;
+      --cream: #f4efe7;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: "DM Sans", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      min-height: 760px;
+      background:
+        linear-gradient(90deg, rgba(8,8,8,.96) 0%, rgba(8,8,8,.78) 39%, rgba(8,8,8,.12) 75%),
+        linear-gradient(0deg, rgba(8,8,8,.8), transparent 35%),
+        url("bod.png") center/cover no-repeat;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+      opacity: .8;
+    }
+
+    .hero-portrait {
+      position: absolute;
+      z-index: -1;
+      right: clamp(1rem, 7vw, 7rem);
+      bottom: 0;
+      height: min(88%, 690px);
+      width: min(52%, 590px);
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 18px 45px rgba(0,0,0,.45));
+    }
+
+    .eyebrow {
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      font-size: .68rem;
+      color: var(--champagne);
+    }
+
+    .display-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: .9;
+    }
+
+    .gold-text {
+      color: var(--champagne);
+    }
+
+    .outline-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      min-height: 52px;
+      padding: 0 25px;
+      border: 1px solid rgba(216,183,126,.9);
+      border-radius: 999px;
+      color: var(--cream);
+      transition: background .25s ease, color .25s ease, transform .25s ease;
+    }
+
+    .outline-button:hover {
+      background: var(--champagne);
+      color: #171411;
+      transform: translateY(-2px);
+    }
+
+    .wish-section {
+      background:
+        radial-gradient(ellipse at 0% 55%, rgba(216,183,126,.12), transparent 36%),
+        linear-gradient(135deg, #171614, #0d0d0c 70%);
+    }
+
+    .engine-detail {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      object-fit: cover;
+      opacity: .78;
+      mask-image: linear-gradient(90deg, #000 45%, transparent 100%);
+    }
+
+    .message-section {
+      background:
+        radial-gradient(ellipse at 85% 25%, rgba(216,183,126,.16), transparent 32%),
+        linear-gradient(120deg, #171614, #0b0b0a);
+    }
+
+    .photo-frame {
+      background: #f3eee5;
+      padding: 9px 9px 30px;
+      transform: rotate(2deg);
+      box-shadow: 0 22px 55px rgba(0,0,0,.4);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    .gift-box {
+      width: 92px;
+      height: 74px;
+      position: relative;
+      background: linear-gradient(135deg, #292622, #0c0c0b);
+      border: 1px solid rgba(216,183,126,.45);
+      box-shadow: 0 15px 30px rgba(0,0,0,.35);
+    }
+
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 100%;
+      left: 38px;
+      top: 0;
+      background: var(--champagne);
+    }
+
+    .gift-box::after {
+      content: "";
+      position: absolute;
+      width: 108px;
+      height: 12px;
+      left: -9px;
+      top: -11px;
+      background: linear-gradient(90deg, #b18c52, #f0d49d, #b18c52);
+      border-radius: 3px;
+    }
+
+    .gift-ribbon {
+      position: absolute;
+      width: 26px;
+      height: 22px;
+      border: 4px solid var(--champagne);
+      border-radius: 50% 50% 0 50%;
+      top: -31px;
+      left: 25px;
+      transform: rotate(25deg);
+    }
+
+    .gift-ribbon.right {
+      left: 43px;
+      transform: scaleX(-1) rotate(25deg);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-panel {
+      display: none;
+    }
+    .menu-panel.open { display: block; }
+
+    @media (max-width: 767px) {
+      .hero {
+        min-height: 790px;
+        background:
+          linear-gradient(180deg, rgba(8,8,8,.18) 0%, rgba(8,8,8,.12) 35%, rgba(8,8,8,.94) 67%, #0d0d0c 100%),
+          url("images/hero-background.jpg") 54% center/cover no-repeat;
+      }
+
+      .hero-portrait {
+        height: 57%;
+        width: 100%;
+        right: 0;
+        bottom: 0;
+        object-position: center bottom;
+      }
+
+      .hero-copy {
+        position: relative;
+        padding-top: 105px;
+        z-index: 2;
+      }
+
+      .hero-title {
+        max-width: 360px;
+        font-size: clamp(3.3rem, 14vw, 5rem);
+      }
+
+      .hero-subtitle { font-size: 1rem; }
+
+      .wish-section {
+        padding-top: 78px;
+        padding-bottom: 78px;
+      }
+
+      .engine-detail {
+        min-height: 170px;
+        max-height: 190px;
+        object-position: center 55%;
+        mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+      }
+
+      .message-section { padding-top: 65px; padding-bottom: 55px; }
+      .photo-frame { max-width: 225px; margin: 0 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HERO -->
+  <header id="home" class="hero flex flex-col">
+    <nav class="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 md:px-12">
+      <a href="#home" class="text-sm font-semibold tracking-[.28em] text-white md:text-base">UNCLE BODE</a>
+
+      <div class="hidden items-center gap-9 text-xs tracking-[.18em] text-white/80 md:flex">
+        <a class="transition hover:text-champagne" href="#wishes">GOOD WISHES</a>
+        <a class="transition hover:text-champagne" href="#message">APPRECIATION</a>
+      </div>
+
+      <button id="menuButton" aria-label="Open navigation menu" aria-expanded="false"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white md:hidden">
+        <span class="text-2xl leading-none">☰</span>
+      </button>
+
+      <div id="menuPanel" class="menu-panel absolute right-6 top-[76px] z-30 min-w-44 rounded-xl border border-white/15 bg-[#171614]/95 p-4 shadow-2xl backdrop-blur md:hidden">
+        <a class="block py-2 text-sm text-white" href="#wishes">Good wishes</a>
+        <a class="block py-2 text-sm text-white" href="#message">Appreciation</a>
+      </div>
+    </nav>
+
+    <!-- Replace uncle-bode.jpg with the original portrait file.
+         A transparent-background cutout works best for this hero composition. -->
+    <img class="hero-portrait" src="images/uncle-bode.png" alt="Uncle Bode smiling" />
+
+    <div class="hero-copy mx-auto flex w-full max-w-7xl flex-1 items-start px-6 pb-16 md:items-center md:px-12 md:pb-24">
+      <div class="max-w-xl">
+        <p class="eyebrow mb-5">A day worth celebrating</p>
+        <h1 class="display-title hero-title text-[4.2rem] text-white sm:text-7xl md:text-[6.4rem]">
+          Happy<br />
+          Birthday,<br />
+          <span class="gold-text">Uncle Bode!</span>
+        </h1>
+        <p class="hero-subtitle mt-5 text-lg tracking-[.08em] text-white/85 md:text-xl">
+          Today, we celebrate you.
+        </p>
+        <a href="#wishes" class="outline-button mt-8 text-sm">
+          A Special Surprise <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-xs tracking-[.25em] text-white/55 md:block">
+      SCROLL TO CELEBRATE
+    </div>
+  </header>
+
+  <main>
+    <!-- WISHES & PRAYERS -->
+    <section id="wishes" class="wish-section relative overflow-hidden">
+      <div class="mx-auto grid max-w-7xl items-center gap-4 px-6 md:grid-cols-[.72fr_1.28fr] md:gap-0 md:px-12">
+        <div class="order-2 md:order-1">
+          <!-- Optional subtle mechanical detail. Use a close-up workshop/engine photo, not a car photo. -->
+          <img src="images/engine-detail.jpg" alt="" class="engine-detail" />
+        </div>
+
+        <div class="reveal order-1 py-2 text-center md:order-2 md:py-28 md:pl-8">
+          <p class="eyebrow mb-5">Birthday wishes &amp; prayers</p>
+          <h2 class="display-title text-5xl leading-[.98] text-white sm:text-6xl md:text-7xl">
+            More Life.<br class="md:hidden" />
+            <span class="gold-text">More Grace.</span>
+          </h2>
+
+          <div class="mx-auto mt-8 max-w-xl space-y-4 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
+            <p>May God grant you long life and good health.</p>
+            <p>May His protection and guidance never depart from you.</p>
+            <p>May you achieve greater heights, experience more happiness and prosperity, and enjoy many more beautiful years ahead.</p>
+          </div>
+
+          <p class="mt-8 font-display text-3xl italic text-champagne sm:text-4xl">
+            Thank you for being such an inspiration.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL MESSAGE -->
+    <section id="message" class="message-section relative overflow-hidden">
+      <div class="mx-auto grid max-w-6xl items-center gap-14 px-6 py-16 md:grid-cols-[1.35fr_.65fr] md:gap-24 md:px-12 md:py-28">
+        <article class="reveal">
+          <p class="eyebrow mb-5">A personal message</p>
+          <h2 class="display-title mb-6 text-4xl text-white sm:text-5xl">
+            Celebrating the person you are.
+          </h2>
+          <div class="max-w-2xl space-y-4 text-base leading-8 text-white/80 sm:text-lg">
+            <p>
+              Uncle Bode, your hard work, kind heart and unwavering dedication
+              inspire us all. You have always been there — a guide, a supporter
+              and a true role model.
+            </p>
+            <p>
+              Today, we say a big thank you and wish you a lifetime of joy,
+              peace and success.
+            </p>
+          </div>
+          <p class="mt-7 text-lg font-semibold text-white">Happy Birthday once again, Uncle Bode!</p>
+          <p class="eyebrow mt-3">Stay blessed always</p>
+        </article>
+
+        <div class="reveal mx-auto w-full max-w-[260px]">
+          <div class="photo-frame">
+            <img src="bode.jpg" alt="A portrait of Uncle Bode" />
+          </div>
+          <p class="mt-10 text-center font-display text-3xl italic text-white sm:text-4xl">
+            Enjoy your<br />special day!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="relative overflow-hidden border-t border-white/10 bg-[#0b0b0a] px-6 py-16 text-center">
+      <div class="mx-auto flex max-w-3xl flex-col items-center">
+        <div class="relative mb-10 mt-8" aria-hidden="true">
+          <div class="gift-box">
+            <span class="gift-ribbon"></span>
+            <span class="gift-ribbon right"></span>
+          </div>
+        </div>
+        <p class="display-title text-4xl text-white sm:text-5xl">
+          Here's to many more<br /><span class="gold-text">beautiful years.</span>
+        </p>
+        <p class="mt-5 text-sm tracking-[.12em] text-white/55">HAPPY BIRTHDAY, UNCLE BODE!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#080807] px-6 py-6 text-center">
+    <p class="text-xs tracking-[.24em] text-white/55">MADE WITH LOVE · FOR UNCLE BODE</p>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuButton = document.getElementById("menuButton");
+    const menuPanel = document.getElementById("menuPanel");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuPanel.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    });
+
+    menuPanel.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuPanel.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Reveal sections gently as they enter the viewport
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+  </script>
+</body>
+</html>
